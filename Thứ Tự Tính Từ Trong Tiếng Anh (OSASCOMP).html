@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thứ Tự Tính Từ Trong Tiếng Anh (OSASCOMP)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Be Vietnam Pro for crisp Vietnamese diacritics -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            midnight: '#0f1428',
+            indigoDeep: '#161d36',
+            indigoCard: '#1e2645',
+            violetGlow: '#7c5cbf',
+            violetSoft: '#9d7fe8',
+            peach: '#f7a188',
+            coral: '#e68cb8',
+            mistBlue: '#60a5fa',
+            mistCyan: '#67e8f9',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      background-color: #0f1428;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(124, 92, 191, 0.22), transparent 38%),
+        radial-gradient(circle at 85% 20%, rgba(247, 161, 136, 0.14), transparent 36%),
+        radial-gradient(circle at 50% 85%, rgba(96, 165, 250, 0.14), transparent 45%),
+        linear-gradient(180deg, #0f1428 0%, #161d36 50%, #0f1428 100%);
+      background-attachment: fixed;
+      color: #eef2ff;
+      min-height: 100vh;
+    }
+
+    /* Glassmorphism Cards */
+    .glass-card {
+      background: rgba(30, 38, 69, 0.62);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(157, 127, 232, 0.26);
+      box-shadow: 0 12px 32px rgba(5, 8, 22, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-card-hover {
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-card-hover:hover {
+      transform: translateY(-2px);
+      border-color: rgba(247, 161, 136, 0.48);
+      box-shadow: 0 16px 38px rgba(124, 92, 191, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    /* Pill Nav */
+    .pill-nav {
+      background: rgba(22, 29, 54, 0.8);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(157, 127, 232, 0.32);
+      box-shadow: 0 10px 30px rgba(8, 11, 28, 0.55);
+    }
+
+    .tab-btn {
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #7c5cbf 0%, #9d7fe8 55%, #e68cb8 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 18px rgba(157, 127, 232, 0.45);
+    }
+
+    /* Glowing accents */
+    .glow-text {
+      text-shadow: 0 0 24px rgba(247, 161, 136, 0.45), 0 0 42px rgba(157, 127, 232, 0.3);
+    }
+
+    .firefly {
+      animation: floatFirefly var(--dur, 7s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes floatFirefly {
+      0%, 100% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.35;
+      }
+      50% {
+        transform: translate(var(--dx, 14px), var(--dy, -18px)) scale(1.25);
+        opacity: 0.95;
+      }
+    }
+
+    .phoenix-flight {
+      animation: flySlow 9s ease-in-out infinite;
+    }
+
+    @keyframes flySlow {
+      0%, 100% { transform: translate(0, 0) rotate(-2deg); }
+      50% { transform: translate(12px, -10px) rotate(3deg); }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.35s ease both;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f1428;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #4c3b85;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7c5cbf;
+    }
+
+    /* Word chips */
+    .word-chip {
+      transition: all 0.2s ease;
+    }
+    .word-chip:hover {
+      transform: translateY(-2px);
+      border-color: rgba(103, 232, 249, 0.7);
+      box-shadow: 0 4px 12px rgba(103, 232, 249, 0.22);
+    }
+    .word-chip:active {
+      transform: scale(0.96);
+    }
+
+    /* Category tag badges */
+    .tag-D { background: rgba(148, 163, 184, 0.22); color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.4); }
+    .tag-O { background: rgba(247, 161, 136, 0.22); color: #ffd4c4; border: 1px solid rgba(247, 161, 136, 0.5); }
+    .tag-S { background: rgba(103, 232, 249, 0.18); color: #a5f3fc; border: 1px solid rgba(103, 232, 249, 0.45); }
+    .tag-A { background: rgba(192, 132, 252, 0.22); color: #e9d5ff; border: 1px solid rgba(192, 132, 252, 0.45); }
+    .tag-Sh { background: rgba(96, 165, 250, 0.22); color: #bfdbfe; border: 1px solid rgba(96, 165, 250, 0.45); }
+    .tag-C { background: rgba(230, 140, 184, 0.22); color: #fbcfe8; border: 1px solid rgba(230, 140, 184, 0.45); }
+    .tag-Or { background: rgba(251, 191, 36, 0.2); color: #fef08a; border: 1px solid rgba(251, 191, 36, 0.45); }
+    .tag-M { background: rgba(52, 211, 153, 0.2); color: #a7f3d0; border: 1px solid rgba(52, 211, 153, 0.45); }
+    .tag-P { background: rgba(129, 140, 248, 0.25); color: #c7d2fe; border: 1px solid rgba(129, 140, 248, 0.55); }
+
+    /* Toast notification */
+    #toast {
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-violetGlow selection:text-white">
+
+  <!-- Background ambient fireflies SVG layer -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+    <svg class="w-full h-full opacity-55" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="ffGold" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff4d6" stop-opacity="1" />
+          <stop offset="45%" stop-color="#f7a188" stop-opacity="0.6" />
+          <stop offset="100%" stop-color="#f7a188" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="ffCyan" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#e0f2fe" stop-opacity="1" />
+          <stop offset="45%" stop-color="#67e8f9" stop-opacity="0.55" />
+          <stop offset="100%" stop-color="#67e8f9" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <circle class="firefly" style="--dur:8s;--delay:0s;--dx:18px;--dy:-22px" cx="120" cy="180" r="6" fill="url(#ffGold)" />
+      <circle class="firefly" style="--dur:9.5s;--delay:1.2s;--dx:-16px;--dy:-26px" cx="310" cy="420" r="5" fill="url(#ffCyan)" />
+      <circle class="firefly" style="--dur:7.2s;--delay:0.5s;--dx:20px;--dy:15px" cx="540" cy="140" r="4.5" fill="url(#ffGold)" />
+      <circle class="firefly" style="--dur:10s;--delay:2s;--dx:-22px;--dy:-18px" cx="890" cy="260" r="6" fill="url(#ffCyan)" />
+      <circle class="firefly" style="--dur:8.5s;--delay:1.8s;--dx:14px;--dy:-28px" cx="1060" cy="520" r="5.5" fill="url(#ffGold)" />
+      <circle class="firefly" style="--dur:7.8s;--delay:3s;--dx:-12px;--dy:-20px" cx="210" cy="670" r="5" fill="url(#ffGold)" />
+      <circle class="firefly" style="--dur:11s;--delay:0.8s;--dx:24px;--dy:-16px" cx="760" cy="640" r="6" fill="url(#ffCyan)" />
+    </svg>
+  </div>
+
+  <!-- Main App Wrapper -->
+  <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pb-16 pt-4 sm:pt-6">
+
+    <!-- Enchanted Twilight Forest Hero Banner -->
+    <header class="relative rounded-3xl overflow-hidden glass-card mb-6">
+      <!-- Inline SVG Scene inspired by the twilight forest image -->
+      <svg class="w-full h-[270px] sm:h-[310px] md:h-[340px] block" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Khu rừng hoàng hôn huyền ảo">
+        <defs>
+          <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#191638" />
+            <stop offset="30%" stop-color="#5d3b8c" />
+            <stop offset="58%" stop-color="#c9729d" />
+            <stop offset="82%" stop-color="#f7a188" />
+            <stop offset="100%" stop-color="#2c3e75" />
+          </linearGradient>
+          <radialGradient id="sunGlow" cx="42%" cy="46%" r="36%">
+            <stop offset="0%" stop-color="#ffe5d0" stop-opacity="0.95" />
+            <stop offset="35%" stop-color="#f7a188" stop-opacity="0.55" />
+            <stop offset="100%" stop-color="#9d7fe8" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="mistGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#60a5fa" stop-opacity="0" />
+            <stop offset="65%" stop-color="#60a5fa" stop-opacity="0.32" />
+            <stop offset="100%" stop-color="#161d36" stop-opacity="0.95" />
+          </linearGradient>
+          <linearGradient id="treeLeftGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#141830" />
+            <stop offset="100%" stop-color="#352968" />
+          </linearGradient>
+          <linearGradient id="treeRightGrad" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#141830" />
+            <stop offset="100%" stop-color="#3f2d73" />
+          </linearGradient>
+          <radialGradient id="windowGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fff4d6" />
+            <stop offset="50%" stop-color="#f7a188" stop-opacity="0.7" />
+            <stop offset="100%" stop-color="#f7a188" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <!-- Sky -->
+        <rect width="1200" height="380" fill="url(#skyGrad)" />
+        <ellipse cx="480" cy="175" rx="420" ry="170" fill="url(#sunGlow)" />
+
+        <!-- Distant Mountains & Pines -->
+        <path d="M0 265 Q160 190 320 245 T680 230 T1040 205 L1200 245 L1200 380 L0 380 Z" fill="#3a2f6f" opacity="0.55" />
+        <path d="M0 295 Q220 235 460 280 T900 250 T1200 285 L1200 380 L0 380 Z" fill="#232959" opacity="0.75" />
+
+        <!-- Glowing Fairy Path & Lake -->
+        <path d="M470 380 C500 325 600 305 685 280 C760 258 845 258 910 240 L940 248 C860 272 785 282 715 315 C660 340 620 360 605 380 Z" fill="#60a5fa" opacity="0.28" />
+        <ellipse cx="595" cy="312" rx="185" ry="30" fill="#67e8f9" opacity="0.18" />
+
+        <!-- Enchanted Cottage on the right -->
+        <g transform="translate(865, 165)">
+          <ellipse cx="62" cy="70" rx="52" ry="42" fill="url(#windowGlow)" opacity="0.35" />
+          <!-- Cottage body -->
+          <path d="M22 48 L62 12 L102 48 L96 98 L28 98 Z" fill="#2d2d66" stroke="#9d7fe8" stroke-width="1.5" />
+          <!-- Roof -->
+          <path d="M12 52 Q62 -6 112 52 Q92 42 62 42 Q32 42 12 52 Z" fill="#4f3a88" />
+          <!-- Chimney -->
+          <rect x="82" y="14" width="12" height="22" rx="2" fill="#3a2d6b" />
+          <!-- Glowing windows -->
+          <rect x="44" y="54" width="14" height="16" rx="7" fill="#ffe5c4" />
+          <rect x="70" y="54" width="14" height="16" rx="7" fill="#f7a188" />
+          <!-- Door -->
+          <path d="M53 98 L53 78 Q62 71 71 78 L71 98 Z" fill="#f7a188" opacity="0.9" />
+          <!-- Soft steps -->
+          <path d="M50 98 L74 98 L82 112 L42 112 Z" fill="#e68cb8" opacity="0.4" />
+        </g>
+
+        <!-- Flying Phoenix / Magical Bird -->
+        <g class="phoenix-flight" transform="translate(360, 95)">
+          <ellipse cx="32" cy="24" rx="44" ry="28" fill="url(#windowGlow)" opacity="0.45" />
+          <!-- Wings -->
+          <path d="M35 28 C16 0 2 -6 -10 10 C6 14 14 26 24 34 Z" fill="#f7a188" />
+          <path d="M38 26 C46 -8 64 -16 78 -2 C62 8 54 18 44 30 Z" fill="#ffe5c4" />
+          <!-- Body & Tail -->
+          <path d="M22 32 C34 26 48 28 58 34 C46 42 30 42 20 38 Z" fill="#e68cb8" />
+          <path d="M22 36 C2 48 -8 66 -18 70 C-4 58 10 48 24 40 Z" fill="#f7a188" opacity="0.9" />
+          <circle cx="53" cy="31" r="2.2" fill="#161d36" />
+        </g>
+
+        <!-- Swirling Foreground Mist -->
+        <rect y="200" width="1200" height="180" fill="url(#mistGrad)" />
+
+        <!-- Left Framing Magical Tree -->
+        <path d="M0 380 L0 0 L155 0 C115 48 105 98 148 135 C195 175 182 230 140 278 C110 312 185 338 245 380 Z" fill="url(#treeLeftGrad)" />
+        <path d="M128 115 C195 85 268 70 330 92 C265 98 208 118 146 142 Z" fill="#231c4a" />
+        <path d="M148 168 C210 155 245 178 272 206 C228 195 188 188 145 198 Z" fill="#2d235c" opacity="0.85" />
+
+        <!-- Right Framing Magical Tree -->
+        <path d="M1200 380 L1200 0 L1020 0 C1070 46 1085 112 1035 162 C982 215 1002 272 1045 316 C1080 352 995 368 945 380 Z" fill="url(#treeRightGrad)" />
+        <path d="M1045 130 C965 105 905 112 850 140 C915 135 972 142 1032 162 Z" fill="#241e4d" />
+
+        <!-- Glowing flowers / mushrooms -->
+        <g opacity="0.9">
+          <circle cx="95" cy="336" r="10" fill="#f7a188" opacity="0.85" />
+          <circle cx="114" cy="342" r="8" fill="#e68cb8" opacity="0.8" />
+          <circle cx="80" cy="348" r="6" fill="#ffe5c4" opacity="0.75" />
+          <circle cx="1085" cy="340" r="10" fill="#f7a188" opacity="0.8" />
+          <circle cx="1062" cy="348" r="7" fill="#67e8f9" opacity="0.75" />
+        </g>
+
+        <!-- Sparkles -->
+        <circle class="firefly" style="--dur:6s;--delay:0.3s;--dx:8px;--dy:-12px" cx="430" cy="230" r="3" fill="#fff4d6" />
+        <circle class="firefly" style="--dur:7.5s;--delay:1.1s;--dx:-10px;--dy:-14px" cx="620" cy="195" r="3.2" fill="#67e8f9" />
+        <circle class="firefly" style="--dur:6.8s;--delay:1.9s;--dx:12px;--dy:-10px" cx="775" cy="220" r="2.8" fill="#f7a188" />
+        <circle class="firefly" style="--dur:8s;--delay:0.7s;--dx:-8px;--dy:-15px" cx="255" cy="265" r="3.5" fill="#e68cb8" />
+      </svg>
+
+      <!-- Hero Content Overlay -->
+      <div class="absolute inset-0 bg-gradient-to-t from-[#0f1428]/90 via-[#0f1428]/35 to-transparent flex flex-col justify-end p-5 sm:p-8 md:p-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="max-w-2xl">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase bg-violetGlow/30 border border-violetSoft/40 text-peach mb-3">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4h7.6l-6 4.6 2.3 7-6.3-4.6-6.3 4.6 2.3-7-6-4.6h7.6z"/></svg>
+              Cẩm nang Ngữ pháp Tiếng Anh Tương tác
+            </span>
+            <h1 class="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white glow-text leading-tight">
+              Thứ Tự Tính Từ <span class="text-transparent bg-clip-text bg-gradient-to-r from-peach via-coral to-violetSoft">(OSASCOMP)</span>
+            </h1>
+            <p class="text-sm sm:text-base text-indigo-100/90 mt-2 max-w-xl">
+              Khám phá bí mật trật tự tính từ qua khu rừng tri thức huyền ảo — lý thuyết dễ nhớ, sơ đồ minh họa, 40 câu trắc nghiệm &amp; 20 câu sắp xếp từ có giải thích và âm thanh tức thì.
+            </p>
+          </div>
+
+          <!-- Quick Progress Stats -->
+          <div class="flex items-center gap-3 shrink-0">
+            <div class="rounded-2xl bg-[#161d36]/85 border border-violetSoft/35 px-4 py-2.5 text-center backdrop-blur-md">
+              <div class="text-[11px] uppercase tracking-wider text-indigo-200/80 font-semibold">Trắc nghiệm</div>
+              <div class="text-lg sm:text-xl font-extrabold text-mistCyan" id="stat-quiz">0 / 40</div>
+            </div>
+            <div class="rounded-2xl bg-[#161d36]/85 border border-peach/35 px-4 py-2.5 text-center backdrop-blur-md">
+              <div class="text-[11px] uppercase tracking-wider text-indigo-200/80 font-semibold">Sắp xếp từ</div>
+              <div class="text-lg sm:text-xl font-extrabold text-peach" id="stat-reorder">0 / 20</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Rounded Pill Navigation Bar -->
+    <nav class="sticky top-3 z-30 mb-8 flex justify-center">
+      <div class="pill-nav rounded-full p-1.5 flex flex-wrap items-center justify-center gap-1 sm:gap-2 max-w-full">
+        <button data-tab="overview" class="tab-btn active px-3.5 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5 text-indigo-100 hover:text-white cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+          <span>Tổng quan</span>
+        </button>
+        <button data-tab="theory" class="tab-btn px-3.5 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5 text-indigo-100 hover:text-white cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>Lý thuyết</span>
+        </button>
+        <button data-tab="quiz" class="tab-btn px-3.5 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5 text-indigo-100 hover:text-white cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+          <span>Trắc nghiệm <span class="opacity-80">(40)</span></span>
+        </button>
+        <button data-tab="reorder" class="tab-btn px-3.5 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-1.5 text-indigo-100 hover:text-white cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h10M4 17h16"/><path d="M17 10l3 2-3 2"/></svg>
+          <span>Sắp xếp <span class="opacity-80">(20)</span></span>
+        </button>
+
+        <!-- Sound Toggle -->
+        <button id="sound-toggle" type="button" title="Bật/Tắt âm thanh" class="ml-1 px-3 py-2 rounded-full bg-indigoCard/90 border border-violetSoft/30 text-mistCyan hover:border-peach/60 transition flex items-center gap-1.5 text-xs font-semibold cursor-pointer">
+          <svg id="sound-icon-on" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <svg id="sound-icon-off" class="w-4 h-4 hidden text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          <span class="hidden sm:inline" id="sound-label">Âm thanh</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Toast Notification (replaces alert/confirm) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4">
+      <div class="px-5 py-2.5 rounded-full glass-card border border-mistCyan/50 text-sm font-semibold text-white shadow-xl" id="toast-msg">Thông báo</div>
+    </div>
+
+    <!-- ==================== SECTION: TỔNG QUAN ==================== -->
+    <section id="tab-overview" class="tab-panel fade-in space-y-6">
+      <!-- 3 Portal Cards inspired by the reference image bottom cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <button data-goto="theory" class="text-left glass-card glass-card-hover rounded-3xl p-6 flex flex-col justify-between group cursor-pointer">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-violetGlow to-coral flex items-center justify-center mb-4 shadow-lg">
+              <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">Lý thuyết &amp; Sơ đồ</h3>
+            <p class="text-sm text-indigo-100/80 leading-relaxed">
+              Hiểu bản chất ngôn ngữ tại sao có thứ tự tính từ, khám phá sơ đồ “Khoảng cách đến danh từ”, bảng OSASCOMP tương tác và 3 mẹo nhớ cực nhanh.
+            </p>
+          </div>
+          <div class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-peach group-hover:translate-x-1 transition">
+            <span>Khám phá ngay</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </div>
+        </button>
+
+        <button data-goto="quiz" class="text-left glass-card glass-card-hover rounded-3xl p-6 flex flex-col justify-between group cursor-pointer">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-mistBlue to-violetGlow flex items-center justify-center mb-4 shadow-lg">
+              <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">40 Câu Trắc Nghiệm</h3>
+            <p class="text-sm text-indigo-100/80 leading-relaxed">
+              Chấm điểm tức thì, âm thanh kỳ diệu khi trả lời đúng/sai, giải thích chi tiết từng nhãn tính từ OSASCOMP ngay bên dưới mỗi câu hỏi.
+            </p>
+          </div>
+          <div class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-mistCyan group-hover:translate-x-1 transition">
+            <span>Bắt đầu luyện tập</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </div>
+        </button>
+
+        <button data-goto="reorder" class="text-left glass-card glass-card-hover rounded-3xl p-6 flex flex-col justify-between group cursor-pointer">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-peach to-coral flex items-center justify-center mb-4 shadow-lg">
+              <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/></svg>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">20 Câu Sắp Xếp Từ</h3>
+            <p class="text-sm text-indigo-100/80 leading-relaxed">
+              Chạm vào các thẻ từ để xếp đúng trật tự OSASCOMP, có nút gợi ý, xóa chọn lại và kiểm tra giải thích đáp án ngay tại chỗ.
+            </p>
+          </div>
+          <div class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-coral group-hover:translate-x-1 transition">
+            <span>Thử thách ngay</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </div>
+        </button>
+      </div>
+
+      <!-- Mnemonic Feature Highlight -->
+      <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 border-peach/30">
+        <div class="space-y-2 max-w-2xl">
+          <div class="text-xs font-bold uppercase tracking-widest text-peach">Câu thần chú bất bại</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">“Ông Sáu Ăn Súp Cua Ông Mập Phì”</h2>
+          <p class="text-sm sm:text-base text-indigo-100/85">
+            <strong class="text-peach">O</strong>pinion ·
+            <strong class="text-mistCyan">S</strong>ize ·
+            <strong class="text-violetSoft">A</strong>ge ·
+            <strong class="text-mistBlue">S</strong>hape ·
+            <strong class="text-coral">C</strong>olor ·
+            <strong class="text-amber-300">O</strong>rigin ·
+            <strong class="text-emerald-300">M</strong>aterial ·
+            <strong class="text-indigo-300">P</strong>urpose
+          </p>
+        </div>
+        <button data-goto="theory" class="shrink-0 px-6 py-3 rounded-full font-bold text-sm bg-gradient-to-r from-violetGlow via-coral to-peach text-white shadow-lg hover:opacity-95 transition cursor-pointer">
+          Xem sơ đồ minh họa
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION: LÝ THUYẾT & HÌNH MINH HỌA ==================== -->
+    <section id="tab-theory" class="tab-panel hidden fade-in space-y-8">
+
+      <!-- Interactive SVG Diagram: Khoảng cách đến danh từ -->
+      <div class="glass-card rounded-3xl p-5 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white">Sơ đồ minh họa: “Khoảng cách đến danh từ”</h2>
+            <p class="text-sm text-indigo-200/80">Chủ quan &amp; dễ thay đổi đứng xa — Khách quan &amp; cố định đứng sát danh từ chính.</p>
+          </div>
+          <span class="text-xs px-3 py-1 rounded-full bg-indigoCard border border-violetSoft/30 text-mistCyan font-semibold w-fit">Trực quan hóa tư duy</span>
+        </div>
+
+        <div class="w-full overflow-x-auto pb-2">
+          <svg viewBox="0 0 920 270" class="w-full min-w-[660px] h-auto block" role="img" aria-label="Sơ đồ khoảng cách tính từ đến danh từ">
+            <defs>
+              <linearGradient id="pathGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#f7a188" stop-opacity="0.35" />
+                <stop offset="50%" stop-color="#9d7fe8" stop-opacity="0.45" />
+                <stop offset="100%" stop-color="#34d399" stop-opacity="0.55" />
+              </linearGradient>
+              <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#67e8f9" stop-opacity="0.9" />
+                <stop offset="55%" stop-color="#7c5cbf" stop-opacity="0.4" />
+                <stop offset="100%" stop-color="#0f1428" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <!-- Background concentric arcs pointing to Noun Core -->
+            <circle cx="815" cy="135" r="92" fill="url(#coreGlow)" opacity="0.5" />
+            <path d="M80 135 L735 135" stroke="url(#pathGrad)" stroke-width="10" stroke-linecap="round" />
+
+            <!-- Layer 1: Subjective / Temporary -->
+            <g>
+              <rect x="28" y="34" width="210" height="62" rx="18" fill="rgba(247, 161, 136, 0.16)" stroke="#f7a188" stroke-width="1.5" />
+              <text x="133" y="60" text-anchor="middle" fill="#ffd4c4" font-size="13" font-weight="700">CHỦ QUAN · TẠM THỜI</text>
+              <text x="133" y="80" text-anchor="middle" fill="#eef2ff" font-size="12">Opinion (Đứng xa nhất)</text>
+              <circle cx="133" cy="135" r="14" fill="#f7a188" />
+              <text x="133" y="140" text-anchor="middle" fill="#161d36" font-size="12" font-weight="800">O</text>
+            </g>
+
+            <!-- Layer 2: Physical / Observable -->
+            <g>
+              <rect x="275" y="172" width="250" height="64" rx="18" fill="rgba(103, 232, 249, 0.14)" stroke="#67e8f9" stroke-width="1.5" />
+              <text x="400" y="198" text-anchor="middle" fill="#a5f3fc" font-size="13" font-weight="700">ĐẶC ĐIỂM VẬT LÝ</text>
+              <text x="400" y="218" text-anchor="middle" fill="#eef2ff" font-size="12">Size → Age → Shape → Color</text>
+              <circle cx="310" cy="135" r="14" fill="#67e8f9" />
+              <text x="310" y="140" text-anchor="middle" fill="#161d36" font-size="12" font-weight="800">S</text>
+              <circle cx="370" cy="135" r="14" fill="#c084fc" />
+              <text x="370" y="140" text-anchor="middle" fill="#161d36" font-size="12" font-weight="800">A</text>
+              <circle cx="430" cy="135" r="14" fill="#60a5fa" />
+              <text x="430" y="140" text-anchor="middle" fill="#161d36" font-size="12" font-weight="800">S</text>
+              <circle cx="490" cy="135" r="14" fill="#e68cb8" />
+              <text x="490" y="140" text-anchor="middle" fill="#161d36" font-size="12" font-weight="800">C</text>
+            </g>
+
+            <!-- Layer 3: Objective / Permanent -->
+            <g>
+              <rect x="520" y="34" width="210" height="62" rx="18" fill="rgba(52, 211, 153, 0.16)" stroke="#34d399" stroke-width="1.5" />
+              <text x="625" y="60" text-anchor="middle" fill="#a7f3d0" font-size="13" font-weight="700">BẢN CHẤT · CỐ ĐỊNH</text>
+              <text x="625" y="80" text-anchor="middle" fill="#eef2ff" font-size="12">Origin → Material → Purpose</text>
+              <circle cx="565" cy="135" r="14" fill="#fbbf24" />
+              <text x="565" y="140" text-anchor="middle" fill="#161d36" font-size="12" font-weight="800">O</text>
+              <circle cx="625" cy="135" r="14" fill="#34d399" />
+              <text x="625" y="140" text-anchor="middle" fill="#161d36" font-size="12" font-weight="800">M</text>
+              <circle cx="685" cy="135" r="14" fill="#818cf8" />
+              <text x="685" y="140" text-anchor="middle" fill="#161d36" font-size="12" font-weight="800">P</text>
+            </g>
+
+            <!-- Core: NOUN -->
+            <g>
+              <circle cx="815" cy="135" r="52" fill="#1e2645" stroke="#67e8f9" stroke-width="2.5" />
+              <text x="815" y="130" text-anchor="middle" fill="#67e8f9" font-size="14" font-weight="800">DANH TỪ</text>
+              <text x="815" y="150" text-anchor="middle" fill="#eef2ff" font-size="12" font-weight="600">(NOUN)</text>
+            </g>
+
+            <!-- Bottom caption -->
+            <text x="415" y="258" text-anchor="middle" fill="#c7d2fe" font-size="12" font-style="italic">Ví dụ: a lovely little old green French silver clock</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 1. Lý do có thứ tự tính từ -->
+      <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-4">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-white">1. Lý do có thứ tự tính từ trong tiếng Anh</h2>
+        <p class="text-sm sm:text-base text-indigo-100/85 leading-relaxed">
+          Người bản xứ luôn nói <em>“a lovely little old green French silver clock”</em> chứ không nói ngược lại. Trật tự này không phải do sách ngữ pháp áp đặt tùy tiện, mà bắt nguồn từ <strong>tư duy nhận thức và cấu trúc ngôn ngữ</strong>:
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+          <div class="rounded-2xl bg-indigoDeep/75 border border-peach/30 p-4 space-y-2">
+            <div class="text-peach font-bold text-sm">① Từ chủ quan → khách quan</div>
+            <p class="text-xs sm:text-sm text-indigo-100/80 leading-relaxed">
+              Đánh giá mang tính cảm nhận cá nhân (ý kiến) đứng xa danh từ nhất. Các yếu tố đo đạc, kiểm chứng khách quan hơn (kích cỡ, tuổi tác, hình dáng, màu sắc) đứng gần danh từ hơn.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-indigoDeep/75 border border-violetSoft/30 p-4 space-y-2">
+            <div class="text-violetSoft font-bold text-sm">② Từ tạm thời → cố định</div>
+            <p class="text-xs sm:text-sm text-indigo-100/80 leading-relaxed">
+              Thuộc tính càng dễ thay đổi thì càng đứng xa danh từ; thuộc tính càng gắn liền với bản chất vật thể (nguồn gốc, chất liệu, mục đích sử dụng) thì càng đứng sát danh từ.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-indigoDeep/75 border border-mistCyan/30 p-4 space-y-2">
+            <div class="text-mistCyan font-bold text-sm">③ Mức độ gắn kết với danh từ</div>
+            <p class="text-xs sm:text-sm text-indigo-100/80 leading-relaxed">
+              Tính từ chỉ mục đích (<em>sleeping bag</em>) hoặc chất liệu (<em>wooden table</em>) gần như tạo thành danh từ ghép với danh từ chính, do đó luôn nằm ngay trước danh từ.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Interactive OSASCOMP Cards -->
+      <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-5">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">2. Bảng quy tắc thứ tự tính từ (OSASCOMP)</h2>
+          <p class="text-sm text-indigo-200/80 mt-1">Chạm vào từng thẻ từ 0 đến 8 để xem giải thích &amp; ví dụ chi tiết.</p>
+        </div>
+
+        <div id="osascomp-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div id="osascomp-detail" class="rounded-2xl bg-indigoDeep/85 border border-violetSoft/40 p-5 text-sm text-indigo-100/90 hidden fade-in">
+          <!-- Detail popup injected on click -->
+        </div>
+      </div>
+
+      <!-- 3. Giải thích chi tiết & 4 ví dụ tổng hợp -->
+      <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-5">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-white">3. Giải thích chi tiết &amp; Ví dụ tổng hợp</h2>
+        <ul class="space-y-2.5 text-sm sm:text-base text-indigo-100/85 list-disc pl-5 leading-relaxed">
+          <li><strong class="text-peach">Opinion (Ý kiến):</strong> Nên chia nhỏ thành <em>ý kiến chung</em> (good, bad, lovely, nice) đứng trước <em>ý kiến cụ thể</em> (delicious cho món ăn, comfortable cho ghế, intelligent cho người). Ví dụ: <em>a lovely comfortable sofa</em>.</li>
+          <li><strong class="text-mistCyan">Size (Kích cỡ) &amp; Shape (Hình dáng):</strong> Trong các kỳ thi chuẩn hóa (THPT, TOEIC, IELTS), hãy luôn tuân theo thứ tự chuẩn <strong>Size → Age → Shape</strong>.</li>
+          <li><strong class="text-coral">Color (Màu sắc):</strong> Đứng sau hình dáng và trước nguồn gốc. Các sắc độ như <em>dark, light, bright</em> đi liền với tên màu (ví dụ: <em>dark green, light blue</em>).</li>
+          <li><strong class="text-amber-300">Origin (Nguồn gốc):</strong> Thường viết hoa chữ cái đầu vì xuất phát từ tên riêng quốc gia/dân tộc.</li>
+          <li><strong class="text-emerald-300">Material (Chất liệu) &amp; Purpose (Mục đích):</strong> Đứng sát danh từ nhất. Chất liệu đôi khi giữ nguyên dạng danh từ (<em>gold ring, leather jacket</em>) hoặc tính từ (<em>wooden chair, woolen sweater</em>).</li>
+        </ul>
+
+        <div class="space-y-3 pt-2">
+          <div class="rounded-2xl bg-indigoDeep/80 border border-violetSoft/25 p-4">
+            <div class="text-sm sm:text-base font-medium text-white mb-2">
+              1. She bought <span class="px-2 py-0.5 rounded-md tag-D text-xs font-bold">a</span>
+              <span class="px-2 py-0.5 rounded-md tag-O text-xs font-bold">beautiful</span>
+              <span class="px-2 py-0.5 rounded-md tag-S text-xs font-bold">small</span>
+              <span class="px-2 py-0.5 rounded-md tag-Sh text-xs font-bold">round</span>
+              <span class="px-2 py-0.5 rounded-md tag-M text-xs font-bold">wooden</span> table.
+            </div>
+            <div class="text-xs text-indigo-200/75">Opinion → Size → Shape → Material + Noun</div>
+          </div>
+
+          <div class="rounded-2xl bg-indigoDeep/80 border border-violetSoft/25 p-4">
+            <div class="text-sm sm:text-base font-medium text-white mb-2">
+              2. He wore <span class="px-2 py-0.5 rounded-md tag-D text-xs font-bold">an</span>
+              <span class="px-2 py-0.5 rounded-md tag-A text-xs font-bold">old</span>
+              <span class="px-2 py-0.5 rounded-md tag-C text-xs font-bold">black</span>
+              <span class="px-2 py-0.5 rounded-md tag-Or text-xs font-bold">Italian</span>
+              <span class="px-2 py-0.5 rounded-md tag-M text-xs font-bold">leather</span> jacket.
+            </div>
+            <div class="text-xs text-indigo-200/75">Age → Color → Origin → Material + Noun</div>
+          </div>
+
+          <div class="rounded-2xl bg-indigoDeep/80 border border-violetSoft/25 p-4">
+            <div class="text-sm sm:text-base font-medium text-white mb-2">
+              3. We stayed in <span class="px-2 py-0.5 rounded-md tag-D text-xs font-bold">a</span>
+              <span class="px-2 py-0.5 rounded-md tag-O text-xs font-bold">lovely</span>
+              <span class="px-2 py-0.5 rounded-md tag-S text-xs font-bold">big</span>
+              <span class="px-2 py-0.5 rounded-md tag-A text-xs font-bold">modern</span>
+              <span class="px-2 py-0.5 rounded-md tag-C text-xs font-bold">white</span>
+              <span class="px-2 py-0.5 rounded-md tag-Or text-xs font-bold">French</span> villa.
+            </div>
+            <div class="text-xs text-indigo-200/75">Opinion → Size → Age → Color → Origin + Noun</div>
+          </div>
+
+          <div class="rounded-2xl bg-indigoDeep/80 border border-violetSoft/25 p-4">
+            <div class="text-sm sm:text-base font-medium text-white mb-2">
+              4. I need <span class="px-2 py-0.5 rounded-md tag-D text-xs font-bold">two</span>
+              <span class="px-2 py-0.5 rounded-md tag-A text-xs font-bold">new</span>
+              <span class="px-2 py-0.5 rounded-md tag-C text-xs font-bold">red</span>
+              <span class="px-2 py-0.5 rounded-md tag-P text-xs font-bold">running</span> shoes.
+            </div>
+            <div class="text-xs text-indigo-200/75">Determiner → Age → Color → Purpose + Noun</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Lưu ý & 5. Mẹo ghi nhớ -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="glass-card rounded-3xl p-6 space-y-4">
+          <h2 class="text-xl font-extrabold text-white">4. Lưu ý quan trọng</h2>
+          <ul class="space-y-3 text-sm text-indigo-100/85 list-disc pl-5 leading-relaxed">
+            <li><strong>Giới hạn số lượng tính từ:</strong> Trong thực tế, người bản xứ hiếm khi dùng quá 3 tính từ đứng trước một danh từ. Nhồi nhét 5–6 tính từ thường chỉ để luyện tập hoặc nhấn mạnh.</li>
+            <li><strong>Quy tắc dấu phẩy:</strong>
+              <ul class="list-circle pl-4 mt-1 space-y-1 text-indigo-200/80">
+                <li><em>Không dùng dấu phẩy</em> giữa các tính từ khác nhóm OSASCOMP (VD: <em>a big red car</em>).</li>
+                <li><em>Có dùng dấu phẩy</em> (hoặc <em>and</em>) khi hai tính từ thuộc <strong>cùng một nhóm</strong> (thường là Opinion) và đổi chỗ được (VD: <em>a smart, polite student</em>).</li>
+              </ul>
+            </li>
+            <li><strong>Hai tính từ chỉ màu sắc:</strong> Nối chúng bằng liên từ <em>and</em> (VD: <em>a black and white cat</em>).</li>
+            <li><strong>Khi muốn nhấn mạnh:</strong> Đôi khi tác giả cố tình đảo vị trí, nhưng trong bài tập trắc nghiệm ngữ pháp, luôn ưu tiên trật tự chuẩn <strong>OSASCOMP</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="glass-card rounded-3xl p-6 space-y-4 border-peach/35">
+          <h2 class="text-xl font-extrabold text-white">5. Mẹo ghi nhớ nhanh</h2>
+          <div class="space-y-3">
+            <div class="rounded-2xl bg-indigoDeep/80 border border-violetSoft/30 p-4">
+              <div class="text-xs font-bold uppercase tracking-wider text-mistCyan mb-1">Mẹo 1 · Từ viết tắt OSASCOMP</div>
+              <p class="text-sm text-indigo-100/90">
+                <strong>O</strong>pinion – <strong>S</strong>ize – <strong>A</strong>ge – <strong>S</strong>hape – <strong>C</strong>olor – <strong>O</strong>rigin – <strong>M</strong>aterial – <strong>P</strong>urpose.
+              </p>
+            </div>
+            <div class="rounded-2xl bg-indigoDeep/80 border border-peach/35 p-4">
+              <div class="text-xs font-bold uppercase tracking-wider text-peach mb-1">Mẹo 2 · Câu thần chú tiếng Việt</div>
+              <p class="text-base font-bold text-white italic">
+                “Ông Sáu Ăn Súp Cua Ông Mập Phì”
+              </p>
+            </div>
+            <div class="rounded-2xl bg-indigoDeep/80 border border-emerald-400/35 p-4">
+              <div class="text-xs font-bold uppercase tracking-wider text-emerald-300 mb-1">Mẹo 3 · Cảm xúc trước, Chất liệu sau</div>
+              <p class="text-sm text-indigo-100/90">
+                Từ mang tính <em>khen/chê</em> (beautiful, ugly, nice) đặt đầu tiên. Từ chỉ <em>chất liệu/mục đích</em> (wooden, leather, sleeping, coffee) đặt sát danh từ nhất.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION: TRẮC NGHIỆM (40 CÂU) ==================== -->
+    <section id="tab-quiz" class="tab-panel hidden fade-in space-y-5">
+      <div class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">Trắc nghiệm Thứ tự Tính từ (40 câu)</h2>
+          <p class="text-xs sm:text-sm text-indigo-200/80 mt-0.5">Chọn đáp án đúng để nghe âm thanh phản hồi và xem ngay giải thích OSASCOMP.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button data-filter="all" class="quiz-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-violetGlow text-white cursor-pointer">Tất cả (40)</button>
+          <button data-filter="unanswered" class="quiz-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-indigoCard border border-violetSoft/30 text-indigo-200 hover:text-white cursor-pointer">Chưa làm</button>
+          <button data-filter="correct" class="quiz-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-indigoCard border border-emerald-400/30 text-emerald-300 hover:text-white cursor-pointer">Làm đúng</button>
+          <button data-filter="wrong" class="quiz-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-indigoCard border border-rose-400/30 text-rose-300 hover:text-white cursor-pointer">Làm sai</button>
+          <button id="quiz-reset" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-rose-500/20 border border-rose-400/40 text-rose-200 hover:bg-rose-500/35 transition cursor-pointer">Làm lại</button>
+        </div>
+      </div>
+
+      <div id="quiz-container" class="space-y-4">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== SECTION: SẮP XẾP TỪ (20 CÂU) ==================== -->
+    <section id="tab-reorder" class="tab-panel hidden fade-in space-y-5">
+      <div class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">Sắp xếp Thứ tự Tính từ (20 câu)</h2>
+          <p class="text-xs sm:text-sm text-indigo-200/80 mt-0.5">Chạm vào từng thẻ từ để đưa lên ô đáp án (chạm lại để trả về). Bấm “Kiểm tra” để xem giải thích.</p>
+        </div>
+        <button id="reorder-reset-all" class="px-4 py-2 rounded-full text-xs font-semibold bg-rose-500/20 border border-rose-400/40 text-rose-200 hover:bg-rose-500/35 transition cursor-pointer w-fit">
+          Đặt lại tất cả
+        </button>
+      </div>
+
+      <div id="reorder-container" class="space-y-4">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <footer class="mt-12 text-center text-xs text-indigo-200/55">
+      © 2026 Cẩm nang Ngữ pháp Tiếng Anh — Thứ tự tính từ (OSASCOMP) · Thiết kế phong cách rừng hoàng hôn huyền ảo
+    </footer>
+  </div>
+
+  <script>
+    /* ================================================================
+       1. WEB AUDIO API SOUND SYNTHESIZER
+       ================================================================ */
+    const SoundFX = {
+      ctx: null,
+      muted: false,
+      ensureCtx() {
+        if (!this.ctx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) this.ctx = new AudioContext();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+      },
+      playTone(freq, type, startOffset, duration, volume = 0.14) {
+        if (this.muted) return;
+        try {
+          this.ensureCtx();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime + startOffset;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.04);
+        } catch (e) {}
+      },
+      playCorrect() {
+        // Magical ascending harp arpeggio (C5 - E5 - G5 - C6)
+        this.playTone(523.25, 'sine', 0, 0.35, 0.14);
+        this.playTone(659.25, 'sine', 0.08, 0.38, 0.13);
+        this.playTone(783.99, 'triangle', 0.16, 0.42, 0.11);
+        this.playTone(1046.5, 'sine', 0.24, 0.55, 0.12);
+      },
+      playWrong() {
+        // Soft descending low tone (D4 - B3)
+        this.playTone(293.66, 'triangle', 0, 0.24, 0.11);
+        this.playTone(246.94, 'sine', 0.14, 0.35, 0.12);
+      },
+      playPop() {
+        this.playTone(560, 'sine', 0, 0.08, 0.055);
+      }
+    };
+
+    /* Toast Helper */
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      const txt = document.getElementById('toast-msg');
+      txt.textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-4');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-4');
+        el.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    /* ================================================================
+       2. OSASCOMP THEORY CARDS DATA
+       ================================================================ */
+    const OSASCOMP_ITEMS = [
+      {
+        order: '0',
+        code: 'D',
+        tagClass: 'tag-D',
+        title: 'Determiner',
+        vi: 'Từ hạn định',
+        meaning: 'Số lượng, mạo từ, sở hữu, chỉ định',
+        examples: 'a, an, the, two, several, my, this, those',
+        note: 'Luôn đứng đầu cụm danh từ trước tất cả các tính từ khác.',
+        icon: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>'
+      },
+      {
+        order: '1 (O)',
+        code: 'O',
+        tagClass: 'tag-O',
+        title: 'Opinion',
+        vi: 'Ý kiến / Quan điểm',
+        meaning: 'Đánh giá chủ quan, cảm xúc',
+        examples: 'beautiful, lovely, ugly, nice, delicious, wonderful, horrible, boring',
+        note: 'Ý kiến chung (nice, lovely) đứng trước ý kiến cụ thể (delicious, comfortable).',
+        icon: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 7.1-1.01L12 2z"/></svg>'
+      },
+      {
+        order: '2 (S)',
+        code: 'S',
+        tagClass: 'tag-S',
+        title: 'Size',
+        vi: 'Kích cỡ',
+        meaning: 'To, nhỏ, cao, thấp, dài, ngắn',
+        examples: 'big, small, huge, tiny, tall, short, large, long, enormous',
+        note: 'Đo lường độ lớn của sự vật, luôn đứng trước Age và Shape trong bài thi chuẩn.',
+        icon: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>'
+      },
+      {
+        order: '3 (A)',
+        code: 'A',
+        tagClass: 'tag-A',
+        title: 'Age',
+        vi: 'Tuổi tác',
+        meaning: 'Cũ, mới, trẻ, già, cổ đại',
+        examples: 'old, new, young, ancient, modern, antique, middle-aged',
+        note: 'Diễn tả thời gian tồn tại hoặc độ mới/cũ của người hoặc vật.',
+        icon: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
+      },
+      {
+        order: '4 (S)',
+        code: 'Sh',
+        tagClass: 'tag-Sh',
+        title: 'Shape',
+        vi: 'Hình dáng',
+        meaning: 'Hình khối, bề ngoài',
+        examples: 'round, square, rectangular, triangular, flat, oval, spherical',
+        note: 'Mô tả hình dạng vật lý (tròn, vuông, dẹt, xoăn, thẳng…).',
+        icon: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 3 21 19 3 19 12 3"/></svg>'
+      },
+      {
+        order: '5 (C)',
+        code: 'C',
+        tagClass: 'tag-C',
+        title: 'Color',
+        vi: 'Màu sắc',
+        meaning: 'Màu sắc của sự vật',
+        examples: 'red, blue, green, black, white, yellow, dark-blue, golden',
+        note: 'Nếu có 2 màu sắc, nối chúng bằng "and" (VD: a black and white cat).',
+        icon: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>'
+      },
+      {
+        order: '6 (O)',
+        code: 'Or',
+        tagClass: 'tag-Or',
+        title: 'Origin',
+        vi: 'Nguồn gốc / Xuất xứ',
+        meaning: 'Quốc gia, vùng miền',
+        examples: 'Vietnamese, French, Japanese, American, Italian, British',
+        note: 'Thường viết hoa chữ cái đầu vì bắt nguồn từ tên riêng quốc gia/dân tộc.',
+        icon: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>'
+      },
+      {
+        order: '7 (M)',
+        code: 'M',
+        tagClass: 'tag-M',
+        title: 'Material',
+        vi: 'Chất liệu',
+        meaning: 'Làm từ chất liệu gì',
+        examples: 'wooden, silk, cotton, plastic, metal, glass, leather, silver',
+        note: 'Có thể là tính từ (wooden, woolen) hoặc danh từ dùng như tính từ (gold, leather).',
+        icon: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>'
+      },
+      {
+        order: '8 (P)',
+        code: 'P',
+        tagClass: 'tag-P',
+        title: 'Purpose',
+        vi: 'Mục đích / Công dụng',
+        meaning: 'Dùng để làm gì (V-ing hoặc danh từ)',
+        examples: 'sleeping (bag), running (shoes), wedding (dress), coffee (table), cooking (pot)',
+        note: 'Đứng sát danh từ nhất, thường kết hợp tạo thành một danh từ ghép.',
+        icon: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>'
+      }
+    ];
+
+    /* ================================================================
+       3. ALL 40 MULTIPLE-CHOICE QUESTIONS
+       ================================================================ */
+    const QUIZ_DATA = [
+      { q: 'She is wearing a ______ dress to the party tonight.', opts: ['silk red beautiful', 'beautiful red silk', 'red beautiful silk', 'silk beautiful red'], ans: 1, exp: 'beautiful (Opinion) → red (Color) → silk (Material).' },
+      { q: 'My grandfather lives in a ______ house by the river.', opts: ['big old wooden', 'wooden old big', 'old wooden big', 'big wooden old'], ans: 0, exp: 'big (Size) → old (Age) → wooden (Material).' },
+      { q: 'He bought a ______ table for his dining room.', opts: ['round small glass', 'glass round small', 'small round glass', 'small glass round'], ans: 2, exp: 'small (Size) → round (Shape) → glass (Material).' },
+      { q: 'We met a ______ girl at the international airport.', opts: ['Japanese young lovely', 'lovely Japanese young', 'young lovely Japanese', 'lovely young Japanese'], ans: 3, exp: 'lovely (Opinion) → young (Age) → Japanese (Origin).' },
+      { q: 'I need to buy a pair of ______ shoes for my marathon.', opts: ['running new black', 'new black running', 'black new running', 'new running black'], ans: 1, exp: 'new (Age) → black (Color) → running (Purpose).' },
+      { q: 'They have a ______ car parked in the garage.', opts: ['modern German fast', 'German fast modern', 'fast modern German', 'modern fast German'], ans: 2, exp: 'fast (Opinion) → modern (Age) → German (Origin).' },
+      { q: 'Look at that ______ cat sleeping on the sofa!', opts: ['cute little white', 'white little cute', 'little cute white', 'cute white little'], ans: 0, exp: 'cute (Opinion) → little (Size) → white (Color).' },
+      { q: 'She carried a ______ handbag to the office.', opts: ['leather black big', 'big black leather', 'black big leather', 'big leather black'], ans: 1, exp: 'big (Size) → black (Color) → leather (Material).' },
+      { q: 'My mother gave me a ______ bowl for my birthday.', opts: ['ceramic Chinese antique', 'antique Chinese ceramic', 'Chinese antique ceramic', 'antique ceramic Chinese'], ans: 1, exp: 'antique (Age) → Chinese (Origin) → ceramic (Material).' },
+      { q: 'We saw a ______ painting in the museum.', opts: ['French famous old', 'old famous French', 'famous old French', 'famous French old'], ans: 2, exp: 'famous (Opinion) → old (Age) → French (Origin).' },
+      { q: 'He is wearing a ______ shirt today.', opts: ['cotton blue nice', 'nice blue cotton', 'blue nice cotton', 'nice cotton blue'], ans: 1, exp: 'nice (Opinion) → blue (Color) → cotton (Material).' },
+      { q: 'There is a ______ box on the kitchen counter.', opts: ['square red metal', 'metal red square', 'red square metal', 'square metal red'], ans: 0, exp: 'square (Shape) → red (Color) → metal (Material).' },
+      { q: 'I drank tea from a ______ cup.', opts: ['small green porcelain', 'porcelain green small', 'green small porcelain', 'small porcelain green'], ans: 0, exp: 'small (Size) → green (Color) → porcelain (Material).' },
+      { q: 'She has ______ hair that everyone admires.', opts: ['black long curly', 'long curly black', 'curly long black', 'long black curly'], ans: 1, exp: 'long (Size) → curly (Shape) → black (Color).' },
+      { q: 'They rented a ______ villa in Da Nang.', opts: ['luxury huge white', 'huge luxury white', 'white huge luxury', 'luxury white huge'], ans: 0, exp: 'luxury (Opinion) → huge (Size) → white (Color).' },
+      { q: 'My dad bought a ______ watch in Switzerland.', opts: ['Swiss silver new', 'new Swiss silver', 'silver new Swiss', 'new silver Swiss'], ans: 1, exp: 'new (Age) → Swiss (Origin) → silver (Material).' },
+      { q: 'Please pass me that ______ pot over there.', opts: ['cooking large steel', 'large steel cooking', 'steel large cooking', 'large cooking steel'], ans: 1, exp: 'large (Size) → steel (Material) → cooking (Purpose).' },
+      { q: 'We sat on a ______ sofa in the lobby.', opts: ['comfortable brown leather', 'brown comfortable leather', 'leather brown comfortable', 'comfortable leather brown'], ans: 0, exp: 'comfortable (Opinion) → brown (Color) → leather (Material).' },
+      { q: 'The knight rode a ______ horse into the battle.', opts: ['black strong big', 'strong black big', 'strong big black', 'big strong black'], ans: 2, exp: 'strong (Opinion) → big (Size) → black (Color).' },
+      { q: 'She found a ______ coin in the garden.', opts: ['round gold ancient', 'ancient round gold', 'gold ancient round', 'ancient gold round'], ans: 1, exp: 'ancient (Age) → round (Shape) → gold (Material).' },
+      { q: 'He bought a ______ bag for his camping trip.', opts: ['sleeping blue warm', 'warm blue sleeping', 'blue warm sleeping', 'warm sleeping blue'], ans: 1, exp: 'warm (Opinion) → blue (Color) → sleeping (Purpose).' },
+      { q: 'Look at those ______ flowers on the balcony!', opts: ['yellow beautiful tiny', 'tiny beautiful yellow', 'beautiful tiny yellow', 'beautiful yellow tiny'], ans: 2, exp: 'beautiful (Opinion) → tiny (Size) → yellow (Color).' },
+      { q: 'I love eating ______ noodles for breakfast.', opts: ['Vietnamese delicious hot', 'delicious hot Vietnamese', 'hot delicious Vietnamese', 'delicious Vietnamese hot'], ans: 1, exp: 'delicious (Opinion) → hot (nhiệt độ/cảm nhận) → Vietnamese (Origin).' },
+      { q: 'She wore a ______ hat to the beach.', opts: ['straw big white', 'big straw white', 'white big straw', 'big white straw'], ans: 3, exp: 'big (Size) → white (Color) → straw (Material).' },
+      { q: 'The museum displayed a ______ statue.', opts: ['marble Greek tall', 'tall Greek marble', 'Greek tall marble', 'tall marble Greek'], ans: 1, exp: 'tall (Size) → Greek (Origin) → marble (Material).' },
+      { q: 'We visited a ______ village in the mountains.', opts: ['peaceful little old', 'old little peaceful', 'little old peaceful', 'peaceful old little'], ans: 0, exp: 'peaceful (Opinion) → little (Size) → old (Age).' },
+      { q: 'He gave her a ______ ring.', opts: ['diamond expensive shiny', 'expensive shiny diamond', 'shiny diamond expensive', 'diamond shiny expensive'], ans: 1, exp: 'expensive (Opinion) → shiny (Opinion/bề ngoài) → diamond (Material).' },
+      { q: 'Put the food into that ______ container.', opts: ['plastic rectangular clear', 'rectangular clear plastic', 'clear rectangular plastic', 'rectangular plastic clear'], ans: 1, exp: 'rectangular (Shape) → clear (Color/trong suốt) → plastic (Material).' },
+      { q: 'My sister adopted a ______ puppy last weekend.', opts: ['brown friendly little', 'friendly brown little', 'friendly little brown', 'little friendly brown'], ans: 2, exp: 'friendly (Opinion) → little (Size) → brown (Color).' },
+      { q: 'They built a ______ bridge across the river.', opts: ['concrete long modern', 'long modern concrete', 'modern long concrete', 'long concrete modern'], ans: 1, exp: 'long (Size) → modern (Age) → concrete (Material).' },
+      { q: 'She was carrying a ______ umbrella.', opts: ['new red large', 'red new large', 'large new red', 'large red new'], ans: 2, exp: 'large (Size) → new (Age) → red (Color).' },
+      { q: 'I saw a ______ desk in the antique shop.', opts: ['writing wooden old', 'old wooden writing', 'wooden old writing', 'old writing wooden'], ans: 1, exp: 'old (Age) → wooden (Material) → writing (Purpose).' },
+      { q: 'He wears a ______ suit to every business meeting.', opts: ['wool dark-blue Italian', 'Italian wool dark-blue', 'dark-blue Italian wool', 'dark-blue wool Italian'], ans: 2, exp: 'dark-blue (Color) → Italian (Origin) → wool (Material).' },
+      { q: 'We ate dinner at a ______ restaurant.', opts: ['cozy small Thai', 'Thai small cozy', 'small cozy Thai', 'cozy Thai small'], ans: 0, exp: 'cozy (Opinion) → small (Size) → Thai (Origin).' },
+      { q: 'The princess wore a ______ gown.', opts: ['wedding lace white', 'white lace wedding', 'lace white wedding', 'white wedding lace'], ans: 1, exp: 'white (Color) → lace (Material) → wedding (Purpose).' },
+      { q: 'He threw a ______ stone into the pond.', opts: ['flat grey small', 'small grey flat', 'small flat grey', 'grey flat small'], ans: 2, exp: 'small (Size) → flat (Shape) → grey (Color).' },
+      { q: 'I have a ______ scarf for the winter.', opts: ['woolen long red', 'long red woolen', 'red long woolen', 'long woolen red'], ans: 1, exp: 'long (Size) → red (Color) → woolen (Material).' },
+      { q: 'They bought a ______ mirror for the hallway.', opts: ['lovely oval golden', 'golden oval lovely', 'oval lovely golden', 'lovely golden oval'], ans: 0, exp: 'lovely (Opinion) → oval (Shape) → golden (Color/chất liệu).' },
+      { q: 'She handed me a ______ bottle.', opts: ['glass green empty', 'empty green glass', 'green empty glass', 'empty glass green'], ans: 1, exp: 'empty (Opinion/trạng thái) → green (Color) → glass (Material).' },
+      { q: 'We listened to a ______ song on the radio.', opts: ['Korean catchy new', 'new catchy Korean', 'catchy Korean new', 'catchy new Korean'], ans: 3, exp: 'catchy (Opinion) → new (Age) → Korean (Origin).' }
+    ];
+
+    /* ================================================================
+       4. ALL 20 REORDER SENTENCES
+       ================================================================ */
+    const REORDER_DATA = [
+      { prefix: 'a', words: ['wooden', 'beautiful', 'round'], suffix: 'table', answer: ['beautiful', 'round', 'wooden'], exp: 'beautiful (Opinion) → round (Shape) → wooden (Material).' },
+      { prefix: 'a', words: ['black', 'Italian', 'leather', 'stylish'], suffix: 'jacket', answer: ['stylish', 'black', 'Italian', 'leather'], exp: 'stylish (Opinion) → black (Color) → Italian (Origin) → leather (Material).' },
+      { prefix: 'an', correctPrefix: 'a', words: ['old', 'big', 'American', 'yellow'], suffix: 'school bus', answer: ['big', 'old', 'yellow', 'American'], exp: 'big (Size) → old (Age) → yellow (Color) → American (Origin). Lưu ý: mạo từ đổi thành “a” vì đứng trước “big”.' },
+      { prefix: 'a', words: ['silk', 'long', 'red', 'gorgeous'], suffix: 'evening gown', answer: ['gorgeous', 'long', 'red', 'silk'], exp: 'gorgeous (Opinion) → long (Size) → red (Color) → silk (Material).' },
+      { prefix: 'two', words: ['running', 'blue', 'new', 'lightweight'], suffix: 'shoes', answer: ['lightweight', 'new', 'blue', 'running'], exp: 'lightweight (Opinion/đặc tính) → new (Age) → blue (Color) → running (Purpose).' },
+      { prefix: 'a', words: ['square', 'small', 'silver', 'antique'], suffix: 'jewelry box', answer: ['small', 'antique', 'square', 'silver'], exp: 'small (Size) → antique (Age) → square (Shape) → silver (Material).' },
+      { prefix: 'a', words: ['French', 'modern', 'huge', 'white'], suffix: 'villa', answer: ['huge', 'modern', 'white', 'French'], exp: 'huge (Size) → modern (Age) → white (Color) → French (Origin).' },
+      { prefix: 'a', words: ['lovely', 'young', 'Vietnamese', 'talented'], suffix: 'pianist', answer: ['lovely', 'talented', 'young', 'Vietnamese'], exp: 'lovely (Opinion chung) → talented (Opinion cụ thể) → young (Age) → Vietnamese (Origin).' },
+      { prefix: 'a', words: ['plastic', 'rectangular', 'green', 'cheap'], suffix: 'bucket', answer: ['cheap', 'rectangular', 'green', 'plastic'], exp: 'cheap (Opinion) → rectangular (Shape) → green (Color) → plastic (Material).' },
+      { prefix: 'an', words: ['interesting', 'short', 'Japanese', 'new'], suffix: 'comic book', answer: ['interesting', 'short', 'new', 'Japanese'], exp: 'interesting (Opinion) → short (Size) → new (Age) → Japanese (Origin).' },
+      { prefix: 'a', words: ['cotton', 'comfortable', 'grey', 'large'], suffix: 'hoodie', answer: ['comfortable', 'large', 'grey', 'cotton'], exp: 'comfortable (Opinion) → large (Size) → grey (Color) → cotton (Material).' },
+      { prefix: 'a', words: ['flat', 'shiny', 'steel', 'cooking'], suffix: 'pan', answer: ['shiny', 'flat', 'steel', 'cooking'], exp: 'shiny (Opinion/bề ngoài) → flat (Shape) → steel (Material) → cooking (Purpose).' },
+      { prefix: 'a', words: ['tiny', 'cute', 'brown', 'fluffy'], suffix: 'puppy', answer: ['cute', 'fluffy', 'tiny', 'brown'], exp: 'cute (Opinion) → fluffy (Opinion/cảm nhận) → tiny (Size) → brown (Color).' },
+      { prefix: 'a', correctPrefix: 'an', words: ['glass', 'tall', 'elegant', 'crystal'], suffix: 'vase', answer: ['elegant', 'tall', 'crystal', 'glass'], exp: 'elegant (Opinion) → tall (Size) → crystal glass (Material). Lưu ý: mạo từ đổi thành “an” vì đứng trước “elegant”.' },
+      { prefix: 'a', words: ['sleeping', 'thick', 'warm', 'dark-blue'], suffix: 'bag', answer: ['warm', 'thick', 'dark-blue', 'sleeping'], exp: 'warm (Opinion) → thick (Size/độ dày) → dark-blue (Color) → sleeping (Purpose).' },
+      { prefix: 'an', words: ['oval', 'old', 'wooden', 'coffee'], suffix: 'table', answer: ['old', 'oval', 'wooden', 'coffee'], exp: 'old (Age) → oval (Shape) → wooden (Material) → coffee (Purpose).' },
+      { prefix: 'a', words: ['woolen', 'pink', 'soft', 'winter'], suffix: 'sweater', answer: ['soft', 'pink', 'woolen', 'winter'], exp: 'soft (Opinion/cảm giác) → pink (Color) → woolen (Material) → winter (Purpose).' },
+      { prefix: 'a', words: ['metal', 'rusty', 'big', 'old'], suffix: 'gate', answer: ['big', 'old', 'rusty', 'metal'], exp: 'big (Size) → old (Age) → rusty (Opinion/tình trạng) → metal (Material).' },
+      { prefix: 'a', words: ['wedding', 'white', 'lace', 'delicate'], suffix: 'dress', answer: ['delicate', 'white', 'lace', 'wedding'], exp: 'delicate (Opinion) → white (Color) → lace (Material) → wedding (Purpose).' },
+      { prefix: 'a', words: ['ceramic', 'Chinese', 'blue', 'small', 'lovely'], suffix: 'teapot', answer: ['lovely', 'small', 'blue', 'Chinese', 'ceramic'], exp: 'lovely (Opinion) → small (Size) → blue (Color) → Chinese (Origin) → ceramic (Material).' }
+    ];
+
+    /* ================================================================
+       5. STATE MANAGEMENT
+       ================================================================ */
+    const state = {
+      activeTab: 'overview',
+      quizAnswers: {},      // index -> selected option index
+      quizFilter: 'all',
+      reorderSelected: {},  // index -> array of word indices chosen
+      reorderChecked: {}    // index -> boolean (true if checked)
+    };
+
+    REORDER_DATA.forEach((_, idx) => {
+      state.reorderSelected[idx] = [];
+    });
+
+    function updateStats() {
+      let quizCorrect = 0;
+      Object.entries(state.quizAnswers).forEach(([idx, chosen]) => {
+        if (QUIZ_DATA[idx].ans === chosen) quizCorrect++;
+      });
+      document.getElementById('stat-quiz').textContent = `${quizCorrect} / ${QUIZ_DATA.length}`;
+
+      let reorderCorrect = 0;
+      Object.entries(state.reorderChecked).forEach(([idx, isCorrect]) => {
+        if (isCorrect) reorderCorrect++;
+      });
+      document.getElementById('stat-reorder').textContent = `${reorderCorrect} / ${REORDER_DATA.length}`;
+    }
+
+    /* ================================================================
+       6. NAVIGATION & SOUND CONTROLS
+       ================================================================ */
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('hidden', panel.id !== `tab-${tabName}`);
+      });
+      SoundFX.playPop();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll('[data-goto]').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.goto));
+    });
+
+    document.getElementById('sound-toggle').addEventListener('click', () => {
+      SoundFX.muted = !SoundFX.muted;
+      document.getElementById('sound-icon-on').classList.toggle('hidden', SoundFX.muted);
+      document.getElementById('sound-icon-off').classList.toggle('hidden', !SoundFX.muted);
+      document.getElementById('sound-label').textContent = SoundFX.muted ? 'Đã tắt' : 'Âm thanh';
+      if (!SoundFX.muted) SoundFX.playPop();
+      showToast(SoundFX.muted ? 'Đã tắt âm thanh' : 'Đã bật âm thanh');
+    });
+
+    /* ================================================================
+       7. RENDER THEORY OSASCOMP CARDS
+       ================================================================ */
+    function renderOsascomp() {
+      const grid = document.getElementById('osascomp-grid');
+      const detail = document.getElementById('osascomp-detail');
+      grid.innerHTML = '';
+
+      OSASCOMP_ITEMS.forEach(item => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'text-left rounded-2xl bg-indigoDeep/75 border border-violetSoft/25 hover:border-peach/55 p-4 transition transform hover:-translate-y-1 cursor-pointer flex flex-col gap-2';
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${item.tagClass}">${item.order}</span>
+            <span class="text-indigo-200/80">${item.icon}</span>
+          </div>
+          <div>
+            <div class="text-base font-bold text-white">${item.title}</div>
+            <div class="text-xs font-medium text-peach">${item.vi}</div>
+          </div>
+          <p class="text-xs text-indigo-100/75 leading-relaxed">${item.meaning}</p>
+        `;
+        card.addEventListener('click', () => {
+          SoundFX.playPop();
+          detail.classList.remove('hidden');
+          detail.innerHTML = `
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${item.tagClass}">Thứ tự ${item.order}</span>
+              <strong class="text-base text-white">${item.title} (${item.vi})</strong>
+            </div>
+            <p class="text-sm text-indigo-100/90 mb-1.5"><strong>Ví dụ tiêu biểu:</strong> <span class="text-mistCyan">${item.examples}</span></p>
+            <p class="text-xs sm:text-sm text-peach/95"><strong>Lưu ý:</strong> ${item.note}</p>
+          `;
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    /* ================================================================
+       8. RENDER 40 QUIZ QUESTIONS
+       ================================================================ */
+    const LETTERS = ['A', 'B', 'C', 'D'];
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = '';
+
+      let visibleCount = 0;
+      QUIZ_DATA.forEach((item, idx) => {
+        const chosen = state.quizAnswers[idx];
+        const answered = chosen !== undefined;
+        const isCorrect = answered && chosen === item.ans;
+
+        if (state.quizFilter === 'unanswered' && answered) return;
+        if (state.quizFilter === 'correct' && !isCorrect) return;
+        if (state.quizFilter === 'wrong' && (!answered || isCorrect)) return;
+        visibleCount++;
+
+        const card = document.createElement('div');
+        card.className = 'glass-card rounded-3xl p-5 sm:p-6 transition';
+        if (answered) {
+          card.classList.add(isCorrect ? 'border-emerald-400/55' : 'border-rose-400/55');
+        }
+
+        let optionsHtml = '';
+        item.opts.forEach((opt, oIdx) => {
+          let cls = 'bg-indigoDeep/80 border-violetSoft/25 text-indigo-100 hover:border-mistCyan/60 hover:bg-indigoCard cursor-pointer';
+          if (answered) {
+            if (oIdx === item.ans) {
+              cls = 'bg-emerald-500/20 border-emerald-400 text-emerald-200 font-semibold cursor-default';
+            } else if (oIdx === chosen && oIdx !== item.ans) {
+              cls = 'bg-rose-500/20 border-rose-400 text-rose-200 font-semibold cursor-default';
+            } else {
+              cls = 'bg-indigoDeep/40 border-white/10 text-indigo-200/50 cursor-default';
+            }
+          }
+          optionsHtml += `
+            <button type="button" data-q="${idx}" data-o="${oIdx}" ${answered ? 'disabled' : ''} class="quiz-opt-btn text-left px-4 py-3 rounded-2xl border transition text-sm flex items-center gap-2.5 ${cls}">
+              <span class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center text-xs font-bold shrink-0">${LETTERS[oIdx]}</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        });
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-3 mb-3">
+            <h3 class="text-sm sm:text-base font-bold text-white leading-snug">
+              <span class="text-peach mr-1.5">Câu ${idx + 1}.</span>${item.q}
+            </h3>
+            ${answered ? (isCorrect
+              ? '<span class="shrink-0 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">Đúng</span>'
+              : '<span class="shrink-0 px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-400/40">Sai</span>')
+              : ''}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${optionsHtml}
+          </div>
+          ${answered ? `
+            <div class="mt-4 rounded-2xl p-3.5 text-xs sm:text-sm ${isCorrect ? 'bg-emerald-500/10 border border-emerald-400/35 text-emerald-100' : 'bg-rose-500/10 border border-rose-400/35 text-rose-100'} fade-in">
+              <strong class="block mb-1">${isCorrect ? 'Chính xác!' : `Đáp án đúng: ${LETTERS[item.ans]}. ${item.opts[item.ans]}`}</strong>
+              <span><strong>Giải thích:</strong> ${item.exp}</span>
+            </div>
+          ` : ''}
+        `;
+
+        container.appendChild(card);
+      });
+
+      if (visibleCount === 0) {
+        container.innerHTML = `<div class="glass-card rounded-3xl p-8 text-center text-indigo-200/80 text-sm">Không có câu hỏi nào trong mục lọc này.</div>`;
+      }
+
+      container.querySelectorAll('.quiz-opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qIdx = Number(btn.dataset.q);
+          const oIdx = Number(btn.dataset.o);
+          if (state.quizAnswers[qIdx] !== undefined) return;
+          state.quizAnswers[qIdx] = oIdx;
+          if (oIdx === QUIZ_DATA[qIdx].ans) {
+            SoundFX.playCorrect();
+          } else {
+            SoundFX.playWrong();
+          }
+          updateStats();
+          renderQuiz();
+        });
+      });
+    }
+
+    document.querySelectorAll('.quiz-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.quizFilter = btn.dataset.filter;
+        document.querySelectorAll('.quiz-filter').forEach(b => {
+          b.className = 'quiz-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-indigoCard border border-violetSoft/30 text-indigo-200 hover:text-white cursor-pointer';
+        });
+        btn.className = 'quiz-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-violetGlow text-white cursor-pointer';
+        SoundFX.playPop();
+        renderQuiz();
+      });
+    });
+
+    document.getElementById('quiz-reset').addEventListener('click', () => {
+      state.quizAnswers = {};
+      state.quizFilter = 'all';
+      updateStats();
+      renderQuiz();
+      SoundFX.playPop();
+      showToast('Đã đặt lại 40 câu trắc nghiệm');
+    });
+
+    /* ================================================================
+       9. RENDER 20 REORDER SENTENCES
+       ================================================================ */
+    function renderReorder() {
+      const container = document.getElementById('reorder-container');
+      container.innerHTML = '';
+
+      REORDER_DATA.forEach((item, idx) => {
+        const selected = state.reorderSelected[idx] || [];
+        const checkedStatus = state.reorderChecked[idx]; // undefined | true | false
+        const displayPrefix = (checkedStatus === true && item.correctPrefix) ? item.correctPrefix : item.prefix;
+
+        const card = document.createElement('div');
+        card.className = 'glass-card rounded-3xl p-5 sm:p-6 space-y-4';
+        if (checkedStatus === true) card.classList.add('border-emerald-400/55');
+        if (checkedStatus === false) card.classList.add('border-rose-400/55');
+
+        const selectedChips = selected.map((wIdx, pos) => `
+          <button type="button" data-r="${idx}" data-pos="${pos}" class="chip-remove word-chip px-3 py-1.5 rounded-xl bg-gradient-to-r from-violetGlow to-indigo-500 border border-violetSoft/60 text-white text-sm font-semibold shadow-sm cursor-pointer">
+            ${item.words[wIdx]}
+          </button>
+        `).join('');
+
+        const poolChips = item.words.map((w, wIdx) => {
+          const isUsed = selected.includes(wIdx);
+          return `
+            <button type="button" data-r="${idx}" data-w="${wIdx}" ${isUsed ? 'disabled' : ''} class="chip-add word-chip px-3.5 py-2 rounded-xl border text-sm font-semibold cursor-pointer ${isUsed ? 'bg-indigoDeep/30 border-white/10 text-indigo-300/35 cursor-default' : 'bg-indigoDeep/85 border-mistCyan/40 text-mistCyan hover:bg-indigoCard'}">
+              ${w}
+            </button>
+          `;
+        }).join('');
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-bold text-white">
+              <span class="text-peach mr-1.5">Câu ${idx + 1}.</span>
+              Sắp xếp cụm từ: <span class="text-indigo-200 font-normal">(${item.words.join(' / ')})</span>
+            </h3>
+            ${checkedStatus === true ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">Hoàn thành</span>' : ''}
+            ${checkedStatus === false ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-400/40">Chưa đúng</span>' : ''}
+          </div>
+
+          <!-- Answer slot -->
+          <div class="rounded-2xl bg-indigoDeep/90 border border-dashed border-violetSoft/45 p-3.5 min-h-[60px] flex flex-wrap items-center gap-2">
+            <span class="text-sm font-bold text-peach px-2">${displayPrefix}</span>
+            ${selected.length ? selectedChips : '<span class="text-xs sm:text-sm text-indigo-300/50 italic">Chạm vào các từ bên dưới để xếp vào đây…</span>'}
+            <span class="text-sm font-bold text-mistCyan px-2">${item.suffix}</span>
+          </div>
+
+          <!-- Word pool -->
+          <div class="flex flex-wrap items-center gap-2">
+            ${poolChips}
+          </div>
+
+          <!-- Actions -->
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button type="button" data-check="${idx}" class="btn-check px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-gradient-to-r from-violetGlow to-coral text-white shadow hover:opacity-95 transition cursor-pointer">Kiểm tra</button>
+            <button type="button" data-clear="${idx}" class="btn-clear px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-indigoCard border border-violetSoft/30 text-indigo-200 hover:text-white transition cursor-pointer">Xóa chọn lại</button>
+            <button type="button" data-hint="${idx}" class="btn-hint px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-indigoCard border border-peach/35 text-peach hover:bg-peach/15 transition cursor-pointer">Xem gợi ý</button>
+          </div>
+
+          <!-- Explanation / Hint box -->
+          <div id="reorder-exp-${idx}" class="hidden rounded-2xl p-3.5 text-xs sm:text-sm fade-in"></div>
+        `;
+
+        container.appendChild(card);
+
+        // If already checked, show feedback immediately
+        if (checkedStatus !== undefined) {
+          const expBox = card.querySelector(`#reorder-exp-${idx}`);
+          const correctStr = `${item.correctPrefix || item.prefix} ${item.answer.join(' ')} ${item.suffix}`;
+          expBox.classList.remove('hidden');
+          if (checkedStatus === true) {
+            expBox.className = 'rounded-2xl p-3.5 text-xs sm:text-sm fade-in bg-emerald-500/10 border border-emerald-400/35 text-emerald-100';
+            expBox.innerHTML = `<strong class="block mb-1">Chính xác! → ${correctStr}</strong><span><strong>Giải thích:</strong> ${item.exp}</span>`;
+          } else {
+            expBox.className = 'rounded-2xl p-3.5 text-xs sm:text-sm fade-in bg-rose-500/10 border border-rose-400/35 text-rose-100';
+            expBox.innerHTML = `<strong class="block mb-1">Chưa đúng! Đáp án đúng là: ${correctStr}</strong><span><strong>Giải thích:</strong> ${item.exp}</span>`;
+          }
+        }
+      });
+
+      // Attach listeners
+      container.querySelectorAll('.chip-add').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.r);
+          const wIdx = Number(btn.dataset.w);
+          if (!state.reorderSelected[idx].includes(wIdx)) {
+            state.reorderSelected[idx].push(wIdx);
+            delete state.reorderChecked[idx];
+            SoundFX.playPop();
+            renderReorder();
+          }
+        });
+      });
+
+      container.querySelectorAll('.chip-remove').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.r);
+          const pos = Number(btn.dataset.pos);
+          state.reorderSelected[idx].splice(pos, 1);
+          delete state.reorderChecked[idx];
+          SoundFX.playPop();
+          renderReorder();
+        });
+      });
+
+      container.querySelectorAll('.btn-clear').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.clear);
+          state.reorderSelected[idx] = [];
+          delete state.reorderChecked[idx];
+          SoundFX.playPop();
+          updateStats();
+          renderReorder();
+        });
+      });
+
+      container.querySelectorAll('.btn-hint').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.hint);
+          const expBox = document.getElementById(`reorder-exp-${idx}`);
+          SoundFX.playPop();
+          expBox.classList.remove('hidden');
+          expBox.className = 'rounded-2xl p-3.5 text-xs sm:text-sm fade-in bg-amber-500/10 border border-amber-400/35 text-amber-100';
+          expBox.innerHTML = `<strong>Gợi ý từ đầu tiên:</strong> Hãy bắt đầu với <span class="underline font-bold text-white">${REORDER_DATA[idx].answer[0]}</span>. (${REORDER_DATA[idx].exp.split('.')[0]}.)`;
+        });
+      });
+
+      container.querySelectorAll('.btn-check').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.check);
+          const item = REORDER_DATA[idx];
+          const chosenWords = state.reorderSelected[idx].map(wIdx => item.words[wIdx]);
+
+          if (chosenWords.length < item.words.length) {
+            showToast('Bạn hãy chọn đủ tất cả các từ trước khi kiểm tra nhé!');
+            SoundFX.playWrong();
+            return;
+          }
+
+          const isCorrect = chosenWords.join(' ') === item.answer.join(' ');
+          state.reorderChecked[idx] = isCorrect;
+          if (isCorrect) SoundFX.playCorrect();
+          else SoundFX.playWrong();
+          updateStats();
+          renderReorder();
+        });
+      });
+    }
+
+    document.getElementById('reorder-reset-all').addEventListener('click', () => {
+      REORDER_DATA.forEach((_, idx) => {
+        state.reorderSelected[idx] = [];
+      });
+      state.reorderChecked = {};
+      updateStats();
+      renderReorder();
+      SoundFX.playPop();
+      showToast('Đã đặt lại 20 câu sắp xếp từ');
+    });
+
+    /* ================================================================
+       10. INITIALIZE APP
+       ================================================================ */
+    renderOsascomp();
+    renderQuiz();
+    renderReorder();
+    updateStats();
+  </script>
+</body>
+</html>
